@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Вход — Messenger</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+  <script src="/static/js/auth.js" defer></script>
+</head>
+<body>
+  <main class="card form-card">
+    <a class="brand brand-link" href="/">m<span>•</span></a>
+    <p class="eyebrow">С ВОЗВРАЩЕНИЕМ</p>
+    <h1>Войти в аккаунт</h1>
+    <p class="muted">Введите логин и пароль.</p>
+    <form id="login-form">
+      <label for="username">Логин</label>
+      <input id="username" name="username" type="text" placeholder="Ваш логин" autocomplete="username" required>
+      <label for="password">Пароль</label>
+      <input id="password" name="password" type="password" placeholder="Ваш пароль" autocomplete="current-password" required>
+      <p class="message" id="form-message" aria-live="polite"></p>
+      <button class="button primary full" type="submit">Войти</button>
+    </form>
+    <p class="bottom-text">Нет аккаунта? <a href="/register">Зарегистрироваться</a></p>
+  </main>
+</body>
+</html>

@@ -1,0 +1,261 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Messenger</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body class="messenger-page">
+
+    <main class="messenger">
+
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div>
+                    <h2>Messenger</h2>
+                    <p id="current-user">Загрузка...</p>
+                </div>
+
+                <div class="sidebar-actions">
+                    <button id="profile-button" class="profile-button">
+                        Профиль
+                    </button>
+
+                    <button id="logout-button" class="logout-button">
+                        Выйти
+                    </button>
+                </div>
+            </div>
+
+            <div class="search-section">
+                <h3>Поиск пользователя</h3>
+
+                <input
+                    type="text"
+                    id="user-search"
+                    placeholder="Введите логин..."
+                    maxlength="32"
+                    autocomplete="off"
+                >
+
+                <div id="search-results" class="users-list"></div>
+            </div>
+
+            <div class="chats-section">
+                <div class="users-header">
+                    <h3>Мои чаты</h3>
+                </div>
+
+                <div id="users-list" class="users-list">
+                    <p class="muted">Загрузка чатов...</p>
+                </div>
+            </div>
+        </aside>
+
+        <section class="chat-area">
+
+            <div id="empty-chat" class="empty-chat">
+                <h2>Добро пожаловать!</h2>
+                <p>Найдите пользователя по логину, чтобы начать общение.</p>
+            </div>
+
+            <div id="active-chat" class="active-chat hidden">
+                <div class="chat-header">
+                    <button id="chat-profile-button" class="chat-profile-button">
+                        <img
+                            id="chat-user-avatar"
+                            class="chat-user-avatar"
+                            src=""
+                            alt="Аватар пользователя"
+                        >
+                        <span id="chat-username"></span>
+                    </button>
+                </div>
+
+                <div class="chat-messages" id="chat-messages"></div>
+
+                <div class="message-input">
+                    <input
+                        type="file"
+                        id="media-input"
+                        accept="image/jpeg,image/png,image/webp,video/mp4,video/webm"
+                        hidden
+                    >
+
+                    <button id="attach-button" type="button">
+                        + Файл
+                    </button>
+
+                    <input
+                        type="text"
+                        id="message-text"
+                        placeholder="Написать сообщение..."
+                        maxlength="4000"
+                    >
+
+                    <button id="send-button" type="button">
+                        Отправить
+                    </button>
+
+                    <button id="voice-button" type="button" class="voice-button" title="Зажмите для записи">
+                        🎙️
+                    </button>
+                </div>
+
+                <div id="voice-recording-status" class="voice-recording-status hidden">
+                    <span class="recording-dot"></span>
+                    Идёт запись... Отпустите кнопку для отправки
+                </div>
+                
+                <div id="voice-preview" class="voice-preview hidden">
+                    <audio id="voice-preview-audio" controls></audio>
+
+                    <div class="voice-preview-actions">
+                        <button id="continue-voice-button" type="button">
+                            Продолжить запись
+                        </button>
+
+                        <button id="delete-voice-button" type="button">
+                            Удалить
+                        </button>
+
+                        <button id="send-voice-button" type="button">
+                            Отправить
+                        </button>
+                    </div>
+                </div>
+
+                <div id="attachment-preview" class="attachment-preview hidden">
+                    <div id="attachment-preview-content"></div>
+
+                    <div class="attachment-info">
+                        <span id="attachment-name"></span>
+
+                        <div class="attachment-actions">
+                            <button id="remove-attachment" type="button">
+                                Отмена
+                            </button>
+
+                            <button id="send-attachment" type="button">
+                                Отправить файл
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <div id="image-lightbox" class="image-lightbox hidden">
+        <button id="close-lightbox" class="close-lightbox">
+            &times;
+        </button>
+
+        <img id="lightbox-image" src="" alt="Просмотр изображения">
+    </div>
+
+    <!-- Окно профиля -->
+    <div id="profile-modal" class="modal hidden">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h2>Мой профиль</h2>
+
+                <button id="close-profile-button" class="modal-close">
+                    &times;
+                </button>
+            </div>
+
+            <div class="profile-avatar-section">
+                <img
+                    id="profile-avatar-preview"
+                    src="/static/img/default-avatar.png"
+                    alt="Аватар"
+                    class="profile-avatar"
+                >
+
+                <label for="profile-avatar-input" class="avatar-upload-button">
+                    Изменить аватар
+                </label>
+
+                <input
+                    type="file"
+                    id="profile-avatar-input"
+                    accept="image/jpeg,image/png,image/webp"
+                    hidden
+                >
+            </div>
+
+            <div class="profile-form">
+
+                <label for="profile-username">
+                    Логин
+                </label>
+
+                <input
+                    type="text"
+                    id="profile-username"
+                    maxlength="32"
+                    minlength="3"
+                    autocomplete="off"
+                >
+
+                <label for="profile-description">
+                    Описание
+                </label>
+
+                <textarea
+                    id="profile-description"
+                    maxlength="500"
+                    rows="4"
+                    placeholder="Расскажите немного о себе..."
+                ></textarea>
+
+                <p id="profile-error" class="profile-error"></p>
+                <p id="profile-success" class="profile-success"></p>
+
+                <button id="save-profile-button" class="save-profile-button">
+                    Сохранить изменения
+                </button>
+
+            </div>
+
+        </div>
+    </div>
+    <!-- Окно просмотра профиля пользователя -->
+    <div id="user-profile-modal" class="modal hidden">
+        <div class="modal-content user-profile-content">
+
+            <div class="modal-header">
+                <h2>Профиль пользователя</h2>
+
+                <button id="close-user-profile" class="modal-close">
+                    &times;
+                </button>
+            </div>
+
+            <div class="user-profile-info">
+
+                <img
+                    id="view-user-avatar"
+                    class="profile-avatar"
+                    src=""
+                    alt="Аватар пользователя"
+                >
+
+                <h3 id="view-user-username"></h3>
+
+                <p id="view-user-description" class="user-profile-description">
+                </p>
+
+            </div>
+
+        </div>
+    </div>
+    <script src="/static/js/messenger.js"></script>
+</body>
+</html>

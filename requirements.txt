@@ -1,0 +1,6 @@
+fastapi
+uvicorn[standard]
+httpx
+pwdlib[argon2]
+email-validator
+itsdangerous
